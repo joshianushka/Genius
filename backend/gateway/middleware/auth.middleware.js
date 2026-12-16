@@ -1,3 +1,5 @@
+import redis from "../../shared/redis/redis.js";
+
 const protect=async(req,res,next)=>{
     try{
         const sessionId=req.cookies?.session;
@@ -15,4 +17,4 @@ const protect=async(req,res,next)=>{
         return res.status(500).json({message:"internal server error"})
     }
 }
-exort default protect;
+export default protect;

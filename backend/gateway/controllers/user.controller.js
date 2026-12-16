@@ -3,3 +3,5 @@ const getCurrentUser=async(req,res)=>{try{
 }catch(err){
     return res.status(500).json({message:`get current user error:${err}`})
 }}
+
+export default getCurrentUser

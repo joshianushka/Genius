@@ -7,10 +7,10 @@ export const login=async(req,res)=>{
     try{
         const{token}=req.body;
         const decodedToken=await getAuth(app).verifyIdToken(token);
-        let user=await User.findOne({firebaseId:decodedToken.uid});
+        let user=await User.findOne({firebaseUid:decodedToken.uid});
         if(!user){
             user=await User.create({
-                firebaseId:decodedToken.uid,
+                firebaseUid:decodedToken.uid,
                 name:decodedToken.name,
                 email:decodedToken.email,
                 avatar:decodedToken.picture

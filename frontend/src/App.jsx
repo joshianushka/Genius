@@ -1,5 +1,5 @@
 import { useEffect } from 'react';
-import { getCurrentUser } from './utils/firebase.js';
+import getCurrentUser from './features/getCurrentUser.js';
 import Home from './pages/Home.jsx';
 
 function App() {
