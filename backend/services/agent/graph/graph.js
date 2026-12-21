@@ -16,3 +16,40 @@ workflow.addNode("ppt",pptAgent)
 workflow.addNode("coding",codingAgent)
 workflow.addNode("pdf",pdfAgent)
 workflow.addNode("imageGen",imageGenAgent)
+
+workflow.addEdege("__start__","router")
+workflow.addConditionalEdges("router",(state)=>{
+    switch(state.agent){
+        case "chat":
+            return "chat";
+        case "search":
+            return "search";
+        case "coding":
+            return "coding";
+        case "ppt":
+            return "ppt";
+        case "pdf":
+            return "pdf";
+        case "imageGen":
+            return "imageGen";
+        default:
+            return "chat";
+
+    }
+},{
+    chat:"chat",
+    search:"search",
+    pdf:"pdf",
+    coding:"coding",
+    ppt:"ppt",
+    imageGen:"imageGen"
+})
+
+workflow.addEdge("search","chat")
+workflow.addEdge("chat","__end__")
+workflow.addEdge("coding","__end__")
+workflow.addEdge("pdf","__end__")
+workflow.addEdge("ppt","__end__")
+workflow.addEdge("imageGen","__end__")
+
+export const graph=workflow.compile()
