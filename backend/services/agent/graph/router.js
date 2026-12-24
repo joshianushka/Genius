@@ -2,7 +2,7 @@
 import { getModel } from "../config/llmModels"
 
 export const router=async(state)=>{
-    const llm=getModel("router")
+    const llm=await getModel("router")
     const prompt=`you are an agent router.
     available agents:
     -chat
