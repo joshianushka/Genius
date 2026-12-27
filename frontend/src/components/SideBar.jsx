@@ -1,14 +1,17 @@
 //import React from 'react'
-import { PanelLeftIcon, PenBoxIcon ,Plus,MessageSquare} from "lucide-react"
+import { PanelLeftIcon, PanelRight,PenBoxIcon ,Plus,MessageSquare,User,Coins,LogOut} from "lucide-react"
 import { useEffect, useState } from "react"
 import {useDispatch, useSelector} from "react-redux"
 import { getConversations } from "../features/getConversations.js"
 import { createConversation } from "../features/createConversation.js"
 import { addConversation, setConversations, setSelectedConversation } from "../redux/conversationSlice.js"
+import { setUserdata } from "../redux/userSlice.js"
+import logOut from "../features/logOut.js"
 
 
 function SideBar() {
   const[collapsed,setCollapsed]=useState(false)
+  const[imageError,setImageError]=useState(false)
   const dispatch=useDispatch()
   const {conversations,selectedConversation}=useSelector(state=>state.conversation)
   const {userData}=useSelector(state=>state.user)
@@ -18,11 +21,19 @@ function SideBar() {
       dispatch(setConversations(data))
     }
     getConv()
-  },[dispatch])
+  },[dispatch, userData?._id])
 
   const handleCreateConversation=async()=>{
     const data=await createConversation()
     dispatch(addConversation(data))
+  }
+
+  if(collapsed){
+    return(
+      <div className="">
+        <button className="" onClick={()=>setCollapsed(false)}><PanelRight/></button>
+      </div>
+    )
   }
 
   return (
@@ -77,8 +88,27 @@ function SideBar() {
         <div className="mx-2.5 h-px bg-white/[0.06]"/>
 
         <div>
-          {userData?(<div className="">
-            <div className=""></div>
+          {userData?
+          (<div className="">
+            <div className="">{
+              (userData?.avatar && !imageError)?
+              <img className=""
+              src={userData?.avatar} alt={"image"}
+              onError={()=>setImageError(true)}
+              />:
+              <div className=""><User/></div>}
+            </div>
+            <div className="">
+              <p className="">{userData?.name || "user"}</p>
+              <p className="">{"Free Plan"}</p>
+            </div>
+            <div className="">
+              <button><Coins/></button>
+              <button onClick={()=>{
+                logOut();
+                dispatch(setUserdata(null))
+              }}><LogOut/></button>
+            </div>
           </div>)
           :<button></button>}
         </div>
