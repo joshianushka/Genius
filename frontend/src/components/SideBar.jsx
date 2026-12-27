@@ -1,9 +1,30 @@
 //import React from 'react'
-import { PanelLeftIcon, PenBoxIcon ,Plus} from "lucide-react"
-import { useState } from "react"
+import { PanelLeftIcon, PenBoxIcon ,Plus,MessageSquare} from "lucide-react"
+import { useEffect, useState } from "react"
+import {useDispatch, useSelector} from "react-redux"
+import { getConversations } from "../features/getConversations.js"
+import { createConversation } from "../features/createConversation.js"
+import { addConversation, setConversations, setSelectedConversation } from "../redux/conversationSlice.js"
+
 
 function SideBar() {
   const[collapsed,setCollapsed]=useState(false)
+  const dispatch=useDispatch()
+  const {conversations,selectedConversation}=useSelector(state=>state.conversation)
+  const {userData}=useSelector(state=>state.user)
+  useEffect(()=>{
+    const getConv=async()=>{
+      const data=await getConversations()
+      dispatch(setConversations(data))
+    }
+    getConv()
+  },[dispatch])
+
+  const handleCreateConversation=async()=>{
+    const data=await createConversation()
+    dispatch(addConversation(data))
+  }
+
   return (
     <div className='fixed lg:static inset-y-0 left-0 z-50 w-[270px] h-screen shrink-0
     bg-[#0d0f14] border-r border-white/[0.06]'>
@@ -21,17 +42,47 @@ function SideBar() {
           border border-indigo-500/20 px-2 py-0.5 rounded-full tracking-wide">free</span>
           <button className="flex items-center justify-center w-7 h-7 rounded-lg text-slate-500
           hover:text-slate-200 hover:bg-white/[0.05] transition-colors duration-150 bg-transparent
-          border-none cursor-pointer"><PenBoxIcon size={14}/></button>
+          border-none cursor-pointer" onClick={handleCreateConversation}><PenBoxIcon size={14}/></button>
         </div>
 
         <div className="px-4 pt-4 pb-1">
-          <button className="">
+          <button className="" onClick={handleCreateConversation}>
             <Plus size={15}/>
             New Chat
           </button>
         </div>
 
-        <div></div>
+        {conversations.lenght==0 ?
+          <div>NO RECENT CONVERSATIONS</div>:
+          <div>RECENTS</div>
+        }
+
+        <div>
+          {
+            conversations.map((conv,i)=>{
+              const isActive=selectedConversation?._id==conv?._id
+              return(<div onClick={()=>dispatch(setSelectedConversation(conv))}
+              className=""
+              >
+                <div className="">
+                <MessageSquare size={13}/>
+                </div>
+                <span className="">{conv?.title || "New Chat"}</span>
+              </div>
+              )
+            })
+          }
+        </div>
+
+        <div className="mx-2.5 h-px bg-white/[0.06]"/>
+
+        <div>
+          {userData?(<div className="">
+            <div className=""></div>
+          </div>)
+          :<button></button>}
+        </div>
+        
       </div>
     </div>
   )

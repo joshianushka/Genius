@@ -17,7 +17,7 @@ workflow.addNode("coding",codingAgent)
 workflow.addNode("pdf",pdfAgent)
 workflow.addNode("imageGen",imageGenAgent)
 
-workflow.addEdege("__start__","router")
+workflow.addEdge("__start__","router")
 workflow.addConditionalEdges("router",(state)=>{
     switch(state.agent){
         case "chat":
