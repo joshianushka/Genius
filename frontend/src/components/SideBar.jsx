@@ -32,6 +32,34 @@ function SideBar() {
     return(
       <div className="">
         <button className="" onClick={()=>setCollapsed(false)}><PanelRight/></button>
+        <button><Plus/></button>
+
+         <div>
+          {
+            conversations.map((conv,i)=>{
+              const isActive=selectedConversation?._id==conv?._id
+              return(<div onClick={()=>dispatch(setSelectedConversation(conv))}
+              className=""
+              >
+                <div className="">
+                <MessageSquare size={13}/>
+                </div>
+                
+              </div>
+              )
+            })
+          }
+        </div>
+
+          <div className="">{
+              (userData?.avatar && !imageError)?
+              <img className=""
+              src={userData?.avatar} alt={"image"}
+              onError={()=>setImageError(true)}
+              />:
+              <div className=""><User/></div>}
+          </div>
+
       </div>
     )
   }
