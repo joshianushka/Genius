@@ -5,12 +5,17 @@ import { useSelector } from "react-redux"
 function Nav() {
 
   const {selectedConversation}=useSelector(state=>state.conversation)
+  const {messages}=useSelector(state=>state.message)
+  
 
   return (
-    <div className="h-14 flex items-center gap-2.5 border-b  border-white/[0.06 bg-[#0d0f14]">
-        <div><MessageSquare/></div>
-        <div>{selectedConversation?.title || "New Chat"}</div>
-    </div>
+    <>
+    {selectedConversation && <div className="h-14 flex items-center gap-2.5 border-b  border-white/[0.06 bg-[#0d0f14]">
+        <div className=""><MessageSquare/></div>
+        <div className="">{selectedConversation?.title || "New Chat"}</div>
+        <div className="">{messages?.length}Messages</div>
+    </div>}
+    </>
   )
 }
 
