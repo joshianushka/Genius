@@ -6,6 +6,7 @@ import cookieParser from "cookie-parser";
 import protect from "./middleware/auth.middleware.js";
 import getCurrentUser from "./controllers/user.controller.js";
 import { proxyWithHeader } from "./utils/proxyWithHeader.js";
+import morgan from "morgan"
 
 dotenv.config();
 const port=process.env.PORT
@@ -15,6 +16,8 @@ app.use(cors({
     origin: process.env.FRONTEND_URL,
     credentials: true,
 }));
+
+app.use(morgan("dev"))
 
 app.use(cookieParser());
 
