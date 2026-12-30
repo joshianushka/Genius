@@ -1,8 +1,18 @@
 import { Mic, Paperclip, Send } from 'lucide-react'
-import React, { useState } from 'react'
+import { useState } from 'react'
+import { useSelector } from 'react-redux'
+import sendMessage from '../features/sendMessage'
 
 function ChatInput() {
   const [value,setValue]=useState("")
+  const {selectedConversation}=useSelector(state=>state.conversation)
+  const handleSendMessage=async()=>{
+    const payload={
+      prompt:value.trim(),conversationId:selectedConversation?._id
+    }
+    const data=await sendMessage(payload)
+    console.log(data)
+  }
   return (
     <div className=''>
       <div className='flex flex-col gap-2'>
@@ -18,7 +28,8 @@ function ChatInput() {
               <Mic/>
             </button>
           </div>
-          <button><Send/></button>
+          <button disabled={!value}
+          onClick={handleSendMessage}><Send/></button>
         </div>
       </div>
     </div>
