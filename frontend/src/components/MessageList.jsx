@@ -1,10 +1,11 @@
 import { useSelector } from "react-redux"
+import MessageBubble from "./MessageBubble"
 
 
 function MessageList() {
   const { selectedConversation } = useSelector(state => state.conversation)
   const {messages}=useSelector(state=>state.message)
-  import MessageBubble from "./MessageBubble"
+ 
 
   return (
    <div className="flex-1">
@@ -20,7 +21,7 @@ function MessageList() {
     ):(
       <div className="">{messages.map((msg,i)=>(
         <div>
-          <MessageBubble role={msg?.role} content={msg?.content}/>
+          <MessageBubble key={msg?._id} role={msg?.role} content={msg?.content}/>
         </div>
       ))}</div>
     )}

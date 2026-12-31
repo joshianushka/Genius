@@ -38,7 +38,7 @@ function SideBar() {
           {
             conversations.map((conv,i)=>{
               const isActive=selectedConversation?._id==conv?._id
-              return(<div onClick={()=>dispatch(setSelectedConversation(conv))}
+              return(<div key={conv._id} onClick={()=>dispatch(setSelectedConversation(conv))}
               className=""
               >
                 <div className="">
@@ -100,7 +100,7 @@ function SideBar() {
           {
             conversations.map((conv,i)=>{
               const isActive=selectedConversation?._id==conv?._id
-              return(<div onClick={()=>dispatch(setSelectedConversation(conv))}
+              return(<div key={conv._id} onClick={()=>dispatch(setSelectedConversation(conv))}
               className=""
               >
                 <div className="">
